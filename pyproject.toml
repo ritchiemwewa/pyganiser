@@ -1,0 +1,48 @@
+[project]
+name = "pyganiser"
+version = "0.1.0"
+description = "Dummy package for pyganizer"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+authors = [
+    { name = "Ritchie Mwewa", email = "pypi@mwewa.org" },
+]
+keywords = [
+    "buganizer",
+    "google-issue-tracker",
+    "issue-tracker",
+    "bug-tracker",
+    "bug-bounty",
+    "vulnerability",
+    "security",
+    "chromium",
+    "cve",
+    "vrp",
+    "google",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Bug Tracking",
+    "Framework :: AsyncIO",
+]
+dependencies = [
+ "pyganizer>=0.1",
+]
+
+[project.optional-dependencies]
+cli = [
+    "polars>=2.2.0",
+    "rich>=14.3.3"
+]
+
+[build-system]
+requires = ["uv_build>=0.8.3,<0.9.0"]
+build-backend = "uv_build"
