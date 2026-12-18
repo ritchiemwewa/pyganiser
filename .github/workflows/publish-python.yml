@@ -47,26 +47,6 @@ jobs:
             echo "publish=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Extract changelog
-        if: steps.check_pypi.outputs.publish == 'true'
-        id: changelog
-        run: |
-          VERSION=${{ steps.pkg.outputs.version }}
-
-          NOTES=$(awk "
-            /^## \[${VERSION}\]/ { found=1; next }
-            /^## \[/ { if(found) exit }
-            found { print }
-          " CHANGELOG.md)
-
-          if [ -z "$NOTES" ]; then
-            NOTES="Released version ${VERSION}"
-          fi
-
-          echo "notes<<EOF" >> $GITHUB_OUTPUT
-          echo "$NOTES" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-
       - name: Build release distributions
         if: steps.check_pypi.outputs.publish == 'true'
         run: |
@@ -96,7 +76,7 @@ jobs:
           gh release delete "$VERSION" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$VERSION" \
             --title "v${VERSION}" \
-            --notes "${{ steps.changelog.outputs.notes }}" \
+            --notes "Released version ${VERSION}" \
             --latest \
             dist/*
         env:
